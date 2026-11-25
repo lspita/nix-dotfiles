@@ -1,6 +1,7 @@
 {
   den,
   lib,
+  lib2,
   inputs,
   ...
 }:
@@ -13,6 +14,7 @@
       kwin
       shortcuts
       power
+      krunner
     ];
 
     nixos =
@@ -135,6 +137,26 @@
           Left = "";
         };
       };
+    };
+
+    krunner.homeManager = { config, ... }: {
+      options.features.desktop.plasma.krunner = {
+        shortcuts.launch = lib2.plasma.shortcuts.mkOption { } "launch krunner";
+      };
+      config.programs.plasma =
+        let
+          cfg = config.features.desktop.plasma.krunner;
+        in
+        {
+          krunner = {
+            inherit (cfg) shortcuts;
+            position = "center";
+          };
+          configFile.krunnerrc = {
+            Plugins.krunner_webshortcutsEnabled = false;
+            General.FeedbackDisabled = true; # disable crash report
+          };
+        };
     };
   };
 }

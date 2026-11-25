@@ -1,8 +1,8 @@
 { lib, lib2, ... }: {
   lib2.plasma.shortcuts = rec {
-    mkFromOption = lib.concatStringsSep "+";
+    mkFromOption = lib2.optionals.fmapNull (lib.concatStringsSep "+");
 
-    mkOption = opt: lib.mkOption (opt // { apply = mkFromOption; });
+    mkOption = opt: lib2.shortcuts.mkOption ({ apply = mkFromOption; } // opt);
   };
 
   den.aspects.desktop.plasma.shortcuts.homeManager =

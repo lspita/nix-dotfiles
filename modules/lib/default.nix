@@ -1,6 +1,6 @@
 { lib, ... }: {
   options.lib2 = lib.mkOption {
-    type = lib.types.attrs;
+    type = with lib.types; either (attrsOf attrs) attrs;
     default = { };
     description = "Custom library functions";
   };
