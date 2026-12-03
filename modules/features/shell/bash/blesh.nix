@@ -1,15 +1,15 @@
-{ den, lib, ... }: {
+{ den, lib, lib2, ... }: {
   den.aspects.shell.bash.blesh = {
     includes = with den.aspects.shell.bash.blesh; [ shellrc ];
 
-    homeManager = { host, pkgs, ... }: {
+    homeManager = { config, pkgs, ... }: {
       home = {
         packages = with pkgs; [ blesh ];
         file.".blerc".text =
 
           # https://github.com/akinomyoga/ble.sh/blob/master/blerc.template
           ''
-            ${lib.strings.optionalString (host.hasAspect den.aspects.programs.fzf)
+            ${lib.strings.optionalString (lib2.pkgs.isInstalled config "fzf")
               # https://github.com/akinomyoga/ble.sh#fzf-integration
               ''
                 # Note: If you want to combine fzf-completion with bash_completion, you need to
