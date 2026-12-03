@@ -57,7 +57,12 @@
         editor
         terminal
         plasma-keyboard
+        koi
       ];
+
+      homeManager.features.desktop.plasma.programs.koi = {
+        shortcuts.toggle = [ "Meta" "F5" ];
+      };
 
       file-manager = { host, ... }: replacementProgramAspect host "fileManager";
 

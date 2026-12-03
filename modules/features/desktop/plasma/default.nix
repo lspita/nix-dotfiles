@@ -60,14 +60,20 @@
       };
     };
 
-    xdg = {
-      includes = with den.aspects; [ system.xdg ];
-      homeManager = { pkgs, ... }: {
-        features.system.xdg.portal.packages = with pkgs.kdePackages; [
-          xdg-desktop-portal-kde
-        ];
+    xdg =
+      let
+        xdgAspect = den.aspects.system.xdg;
+      in
+      {
+        includes = [ xdgAspect ];
+        homeManager =
+          { pkgs, host, ... }:
+          lib.optionalAttrs (host.hasAspect xdgAspect) {
+            features.system.xdg.portal.packages = with pkgs.kdePackages; [
+              xdg-desktop-portal-kde
+            ];
+          };
       };
-    };
 
     accounts-integrations.nixos = { pkgs, ... }: {
       environment.systemPackages = with pkgs.kdePackages; [

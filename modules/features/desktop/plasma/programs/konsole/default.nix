@@ -80,8 +80,13 @@
             includes =
               themeAspects |> lib.filterAttrs (name: _: lib.hasPrefix host.theme name) |> lib.attrValues;
 
-            homeManager.programs.konsole.defaultProfile =
-              if themeAspects ? host.theme then host.theme else null;
+            homeManager = { config, ... }: {
+              programs.konsole.defaultProfile =
+                if (!lib2.pkgs.isInstalled config "koi") && (builtins.hasAttr host.theme themeAspects) then
+                  host.theme
+                else
+                  null;
+            };
           }
         );
 
