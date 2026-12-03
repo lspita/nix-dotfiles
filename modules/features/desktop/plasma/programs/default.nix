@@ -57,12 +57,26 @@
         editor
         terminal
         plasma-keyboard
-        koi
+        koi-defaults
       ];
 
-      homeManager.features.desktop.plasma.programs.koi = {
-        shortcuts.toggle = [ "Meta" "F5" ];
-      };
+      koi-defaults =
+        let
+          koiAspect = den.aspects.desktop.plasma.programs.koi;
+        in
+        {
+          includes = [ koiAspect ];
+          homeManager =
+            { host, ... }:
+            lib.optionalAttrs (host.hasAspect koiAspect) {
+              features.desktop.plasma.programs.koi = {
+                shortcuts.toggle = [
+                  "Meta"
+                  "F5"
+                ];
+              };
+            };
+        };
 
       file-manager = { host, ... }: replacementProgramAspect host "fileManager";
 

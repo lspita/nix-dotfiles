@@ -27,9 +27,15 @@
         home.shell.enableBashIntegration = true;
       };
 
-    autocd = {
-      includes = with den.aspects; [ shell ];
-      homeManager.features.shell.rc = [ "shopt -s autocd" ];
-    };
+    autocd =
+      let
+        shellAspect = den.aspects.shell;
+      in
+      {
+        includes = [ shellAspect ];
+        homeManager =
+          { host, ... }:
+          lib.optionalAttrs (host.hasAspect shellAspect) { features.shell.rc = [ "shopt -s autocd" ]; };
+      };
   };
 }

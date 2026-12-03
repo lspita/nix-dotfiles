@@ -1,4 +1,10 @@
-{ den, lib, lib2, ... }: {
+{
+  den,
+  lib,
+  lib2,
+  ...
+}:
+{
   den.aspects.shell.bash.blesh = {
     includes = with den.aspects.shell.bash.blesh; [ shellrc ];
 
@@ -28,12 +34,20 @@
       };
     };
 
-    shellrc = {
-      includes = with den.aspects; [ shell ];
-      homeManager.features.shell.rc = lib.mkMerge [
-        (lib.mkBefore [ ''[[ $- == *i* ]] && source -- "$(blesh-share)"/ble.sh --attach=none'' ])
-        (lib.mkAfter [ "[[ ! \${BLE_VERSION-} ]] || ble-attach" ])
-      ];
-    };
+    shellrc =
+      let
+        shellAspect = den.aspects.shell;
+      in
+      {
+        includes = [ shellAspect ];
+        homeManager =
+          { host, ... }:
+          lib.optionalAttrs (host.hasAspect shellAspect) {
+            features.shell.rc = lib.mkMerge [
+              (lib.mkBefore [ ''[[ $- == *i* ]] && source -- "$(blesh-share)"/ble.sh --attach=none'' ])
+              (lib.mkAfter [ "[[ ! \${BLE_VERSION-} ]] || ble-attach" ])
+            ];
+          };
+      };
   };
 }
