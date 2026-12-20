@@ -6,7 +6,7 @@
 }:
 {
   options.meta.assets.wallpapers = lib.mkOption {
-    type = lib.types.attrsOf (lib2.images.imageType { });
+    type = lib.types.attrsOf (lib2.assets.images.imageType { });
     default = { };
     description = "Wallpapers collection";
   };

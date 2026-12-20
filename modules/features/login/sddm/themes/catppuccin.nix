@@ -17,7 +17,7 @@
           }
           // (lib.attrsets.optionalAttrs (!isNull wallpaper) (
             let
-              wallpaperImage = lib2.images.matchTag wallpaper {
+              wallpaperImage = lib2.assets.images.matchTag wallpaper {
                 regular = lib.id;
                 light-dark = { light, dark }: if cfg.flavor == "latte" then light else dark;
               };

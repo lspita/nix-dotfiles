@@ -1,5 +1,5 @@
 { lib, ... }: {
-  lib2.images = {
+  lib2.assets.images = {
     imageType =
       {
         tagsWhitelist ? null,

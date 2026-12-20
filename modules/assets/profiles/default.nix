@@ -6,7 +6,7 @@
 }:
 {
   options.meta.assets.profiles = lib.mkOption {
-    type = lib.types.attrsOf (lib2.images.imageType { tagsWhitelist = [ "regular" ]; });
+    type = lib.types.attrsOf (lib2.assets.images.imageType { tagsWhitelist = [ "regular" ]; });
     default = { };
     description = "Profile pictures collection";
   };
