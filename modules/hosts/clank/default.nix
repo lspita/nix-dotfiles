@@ -21,9 +21,14 @@
         ];
       };
       theme = "catppuccin";
-      themes.catppuccin = {
-        flavor = "mocha";
-        accent = "sapphire";
+      themes = {
+        catppuccin = {
+          flavor = "mocha";
+          accent = "sapphire";
+        };
+        overrides.light.catppuccin = {
+          flavor = "latte";
+        };
       };
       fonts =
         with meta.fonts;
@@ -33,7 +38,7 @@
         }
         |> lib.mapAttrs (_: lib2.fonts.withSize 11);
       programs = rec {
-        terminal = meta.programs.kitty;
+        # terminal = meta.programs.kitty;
         browser.exec = "firefox";
         editor = {
           desktop = "dev.zed.Zed.desktop";
