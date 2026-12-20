@@ -32,7 +32,6 @@ in
                 overrides:
                 host.themes
                 |> extractThemesFromOptions
-                |> lib.traceVal
                 |> lib.mapAttrs (t: original: lib.recursiveUpdate original (overrides.${t} or { }))
               );
               description = "Themes overrides for ${name} variant";

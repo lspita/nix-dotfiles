@@ -1,8 +1,14 @@
-{ den, lib, meta, ... }:
+{
+  den,
+  lib,
+  meta,
+  ...
+}:
 let
   mkThemeId = t: "catppuccin-${t}";
   mkThemePath = t: ./${t}.colorscheme;
   themeMeta = t: meta.konsole.themes.${mkThemeId t};
+  themeAspect = t: den.aspects.desktop.plasma.programs.konsole.themes.${mkThemeId t};
 in
 {
   meta.konsole.themes = (
@@ -22,13 +28,19 @@ in
     in
     rec {
       includes = [
-        (den.aspects.desktop.plasma.programs.konsole.color-scheme (themeMeta cfg.default.flavor))
+        (den.aspects.desktop.plasma.programs.konsole.color-scheme (
+          (themeMeta cfg.default.flavor) // { name = "catppuccin"; }
+        ))
+        (themeAspect cfg.light.flavor)
+        (themeAspect cfg.dark.flavor)
         koi
       ];
 
-      koi = den.aspects.desktop.plasma.programs.konsole.koi {
-        dark = mkThemeId cfg.dark.flavor;
-        light = mkThemeId cfg.light.flavor;
-      };
+      koi.includes = [
+        (den.aspects.desktop.plasma.programs.konsole.koi {
+          dark = mkThemeId cfg.dark.flavor;
+          light = mkThemeId cfg.light.flavor;
+        })
+      ];
     };
 }

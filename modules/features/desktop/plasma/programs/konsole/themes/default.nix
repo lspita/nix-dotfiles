@@ -85,7 +85,29 @@ in
 
       koi =
         variants:
-        {};
+        let
+          cfg = lib.getAttrs [ "light" "dark" ] (v: meta.konsole.themes.${variants.${v}}.name);
+        in
+        {
+          homeManager =
+            { host, ... }:
+            lib.optionalAttrs
+              (
+                builtins.isAttrs variants
+                && variants ? dark
+                && variants ? light
+                && host.hasAspect den.aspects.desktop.plasma.programs.koi
+              )
+              {
+                features.desktop.plasma.programs.koi.konsole = {
+                  enable = true;
+                  variants = {
+                    dark = cfg.dark.name;
+                    light = cfg.light.name;
+                  };
+                };
+              };
+        };
 
       theme =
         { host, ... }:
