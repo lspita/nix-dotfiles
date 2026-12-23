@@ -48,6 +48,7 @@
         music.exec = "spotify";
         mail = browser;
       };
+      search.engine = "duckduckgo";
     };
     aspects.clank.includes = with den.aspects; [
       clank.hardware

@@ -11,6 +11,7 @@
       xdg
       accounts-integrations
       programs
+      settings
       kwin
       shortcuts
       power
@@ -96,7 +97,11 @@
         };
         session.sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
 
-        searchPlugins.webSearchKeywords.default = "google";
+        searchPlugins.webSearchKeywords.default =
+          let
+            inherit (host.search) engine;
+          in
+          if (isNull engine) then "google" else engine;
         configFile.kded5rc.Module-browserintegrationreminder.autoload = false; # disable browser integration alert in system tray
       };
     };
