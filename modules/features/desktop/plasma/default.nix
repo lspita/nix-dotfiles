@@ -45,10 +45,13 @@
             kde-gtk-config
           ]
           ++ (lib.optional config.services.displayManager.sddm.enable sddm-kcm); # sddm settings integration
-          plasma6.excludePackages = lib.optionals (!isNull host.programs.terminal) [
-            konsole
-            dolphin
-          ];
+          plasma6.excludePackages =
+            (lib.optionals (!isNull host.programs.terminal) [
+              konsole
+            ])
+            ++ (lib.optionals (!isNull host.programs.fileManager) [
+              dolphin
+            ]);
         };
       };
 
@@ -60,20 +63,15 @@
       };
     };
 
-    xdg =
-      let
-        xdgAspect = den.aspects.system.xdg;
-      in
-      {
-        includes = [ xdgAspect ];
-        homeManager =
-          { pkgs, host, ... }:
-          lib.optionalAttrs (host.hasAspect xdgAspect) {
-            features.system.xdg.portal.packages = with pkgs.kdePackages; [
-              xdg-desktop-portal-kde
-            ];
-          };
-      };
+    xdg = {
+      homeManager =
+        { pkgs, host, ... }:
+        lib.optionalAttrs (host.hasAspect den.aspects.system.xdg) {
+          features.system.xdg.portal.packages = with pkgs.kdePackages; [
+            xdg-desktop-portal-kde
+          ];
+        };
+    };
 
     accounts-integrations.nixos = { pkgs, ... }: {
       environment.systemPackages = with pkgs.kdePackages; [
