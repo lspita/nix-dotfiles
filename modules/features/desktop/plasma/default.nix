@@ -97,11 +97,7 @@
         };
         session.sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
 
-        searchPlugins.webSearchKeywords.default =
-          let
-            inherit (host.search) engine;
-          in
-          if (isNull engine) then "google" else engine;
+        searchPlugins.webSearchKeywords.default = host.search.engine;
         configFile.kded5rc.Module-browserintegrationreminder.autoload = false; # disable browser integration alert in system tray
       };
     };

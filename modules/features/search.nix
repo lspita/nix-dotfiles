@@ -1,11 +1,11 @@
 { lib, ...}: {
   den.schema.host.options.search = {
     engine = lib.mkOption {
-      type = with lib.types; nullOr (enum [
+      type = lib.types.enum [
         "google"
         "duckduckgo"
-      ]);
-      default = null;
+      ];
+      default = "google";
       description = "Preferred search engine";
     };
   };
