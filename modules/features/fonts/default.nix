@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, lib2, ... }:
 let
   fontType = lib.types.submodule {
     options = {
@@ -25,8 +25,8 @@ in
     lib2.fonts = rec {
       mkFontMeta = name: { inherit name; };
       withSize = size: font: font // { inherit size; };
-      withZoom = zoom: font: font // { size = font.size * zoom; };
-      withFlooredSize = font: font // { size = builtins.floor font.size; };
+      withZoom = zoom: font: font // { size = lib2.optionals.fmapNull (f: f.size * zoom) font; };
+      withFlooredSize = font: font // { size = lib2.optionals.fmapNull (f: builtins.floor f.size) font; };
 
       mkFontMetaCollection = lib.mapAttrs (_: mkFontMeta);
 

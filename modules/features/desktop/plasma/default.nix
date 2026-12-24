@@ -16,6 +16,7 @@
       shortcuts
       power
       krunner
+      fonts
     ];
 
     nixos =
@@ -64,15 +65,13 @@
       };
     };
 
-    xdg = {
-      homeManager =
-        { pkgs, host, ... }:
-        lib.optionalAttrs (host.hasAspect den.aspects.system.xdg) {
-          features.system.xdg.portal.packages = with pkgs.kdePackages; [
-            xdg-desktop-portal-kde
-          ];
-        };
-    };
+    xdg.homeManager =
+      { pkgs, host, ... }:
+      lib.optionalAttrs (host.hasAspect den.aspects.system.xdg) {
+        features.system.xdg.portal.packages = with pkgs.kdePackages; [
+          xdg-desktop-portal-kde
+        ];
+      };
 
     accounts-integrations.nixos = { pkgs, ... }: {
       environment.systemPackages = with pkgs.kdePackages; [
@@ -163,5 +162,34 @@
           };
         };
     };
+
+    fonts.homeManager =
+      { host, ... }:
+      let
+        mkFont =
+          font:
+          lib2.optionals.fmapNull (f: {
+            family = f.name;
+            pointSize = f.size;
+          }) font;
+        inherit (host.fonts) normal monospace;
+      in
+      {
+        programs.plasma.fonts =
+
+          {
+            general = normal;
+            fixedWidth = monospace;
+            small =
+              with lib2.fonts;
+              normal
+              |> withZoom 0.8
+              |> withFlooredSize;
+            toolbar = normal;
+            menu = normal;
+            windowTitle = normal;
+          }
+          |> lib.mapAttrs (_: mkFont);
+      };
   };
 }
