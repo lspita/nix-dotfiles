@@ -71,7 +71,7 @@ in
                         )
                     )
                     |> lib2.fonts.withZoom 1.2
-                    |> lib2.fonts.withFlooredSize;
+                    |> lib2.fonts.withRoundedSize;
                 in
                 {
                   colorScheme = c.name;

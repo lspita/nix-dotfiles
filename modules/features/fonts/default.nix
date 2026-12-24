@@ -26,7 +26,7 @@ in
       mkFontMeta = name: { inherit name; };
       withSize = size: font: font // { inherit size; };
       withZoom = zoom: font: font // { size = lib2.optionals.fmapNull (f: f.size * zoom) font; };
-      withFlooredSize = font: font // { size = lib2.optionals.fmapNull (f: builtins.floor f.size) font; };
+      withRoundedSize = font: font // { size = lib2.optionals.fmapNull (f: lib2.math.round f.size) font; };
 
       mkFontMetaCollection = lib.mapAttrs (_: mkFontMeta);
 

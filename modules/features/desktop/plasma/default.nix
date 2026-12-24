@@ -184,7 +184,7 @@
               with lib2.fonts;
               normal
               |> withZoom 0.8
-              |> withFlooredSize;
+              |> withRoundedSize;
             toolbar = normal;
             menu = normal;
             windowTitle = normal;
