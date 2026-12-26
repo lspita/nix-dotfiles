@@ -15,7 +15,7 @@
             color = lib.mkOption {
               type = with lib.types; nullOr str;
               default = null;
-              description = "Main color of the image";
+              description = "Accent color of the image";
             };
             size = {
               width = lib.mkOption {
@@ -78,11 +78,18 @@
         }
       );
 
-    matchTag =
-      wallpaper: branches:
+    imageData =
+      image:
       let
-        tag = builtins.head (builtins.attrNames wallpaper.image);
+        tag = builtins.head (builtins.attrNames image.image);
       in
-      branches.${tag} wallpaper.image.${tag};
+      image.image.${tag};
+
+    matchTag =
+      image: branches:
+      let
+        tag = builtins.head (builtins.attrNames image.image);
+      in
+      branches.${tag} image.image.${tag};
   };
 }

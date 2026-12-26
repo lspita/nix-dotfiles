@@ -1,5 +1,5 @@
 {
-  config,
+  meta,
   lib,
   lib2,
   ...
@@ -12,7 +12,7 @@
   };
 
   config.den.schema.user.options.profile.image = lib.mkOption {
-    type = with lib.types; nullOr (enum (builtins.attrNames config.assets.profiles));
+    type = with lib.types; nullOr (enum (builtins.attrNames meta.assets.profiles));
     default = null;
     description = "Profile image to use";
   };

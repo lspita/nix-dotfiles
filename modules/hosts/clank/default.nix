@@ -20,6 +20,7 @@
           "it_IT"
         ];
       };
+      wallpaper = "moon";
       theme = "catppuccin";
       themes = {
         catppuccin = {
