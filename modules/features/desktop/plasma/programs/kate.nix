@@ -1,12 +1,14 @@
-{
+{ den, ... }: {
   meta.programs = {
     kwrite = {
       exec = "kwrite";
       desktop = "org.kde.kwrite.desktop";
+      aspect = den.aspects.desktop.plasma.programs.kate;
     };
     kate = {
       exec = "kate";
       desktop = "org.kde.kate.desktop";
+      aspect = den.aspects.desktop.plasma.programs.kate;
     };
   };
 

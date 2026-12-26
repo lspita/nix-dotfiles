@@ -1,7 +1,8 @@
-{
+{ den, ... }: {
   meta.programs.konsole = {
     exec = "konsole";
     desktop = "org.kde.konsole.desktop";
+    aspect = den.aspects.desktop.plasma.programs.konsole;
   };
 
   den.aspects.desktop.plasma.programs.konsole.homeManager = { pkgs, ... }: {

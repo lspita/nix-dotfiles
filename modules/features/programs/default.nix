@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, lib2, ... }:
 let
   programType = lib.types.submodule (
     { config, ... }: {
@@ -12,15 +12,27 @@ let
           default = "${config.exec}.desktop";
           description = "Desktop file name";
         };
+        aspect = lib.mkOption {
+          type = lib2.den.aspects.type;
+          default = { };
+          description = "Program aspect";
+        };
       };
     }
   );
 in
 {
-  options.meta.programs = lib.mkOption {
-    type = lib.types.attrsOf programType;
-    default = { };
-    description = "Collection of programs metadata";
+  options.meta = {
+    programs = lib.mkOption {
+      type = lib.types.attrsOf programType;
+      default = { };
+      description = "Collection of programs metadata";
+    };
+    apps = lib.mkOption {
+      type = with lib.types; attrsOf (attrsOf programType);
+      default = { };
+      description = "Collection of default apps";
+    };
   };
 
   config.den.schema.host.options.programs =

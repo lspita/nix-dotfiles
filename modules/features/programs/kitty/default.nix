@@ -5,7 +5,10 @@
   ...
 }:
 {
-  meta.programs.kitty.exec = "kitty";
+  meta.programs.kitty = {
+    exec = "kitty";
+    aspect = den.aspects.programs.kitty;
+  };
 
   den.aspects.programs.kitty =
     let
