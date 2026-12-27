@@ -99,6 +99,7 @@
       programs.nano
       programs.bat
       programs.cloc
+      programs.delta
     ];
   };
 }
