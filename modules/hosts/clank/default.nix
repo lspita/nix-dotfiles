@@ -96,6 +96,7 @@
       programs.kitty
       programs.fzf
       programs.fd
+      programs.nano
     ];
   };
 }
