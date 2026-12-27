@@ -90,6 +90,7 @@
       dev.probe-rs
       dev.android
       dev.platformio
+      programs.environment
       programs.unixtools
       programs.util-linux
       programs.wl-clipboard
