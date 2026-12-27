@@ -17,6 +17,7 @@
       power
       krunner
       appearance
+      plugins
     ];
 
     nixos =
