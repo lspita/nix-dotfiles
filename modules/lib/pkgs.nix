@@ -1,12 +1,13 @@
 { lib, ... }: {
   lib2.pkgs = {
     isInstalled =
-      config: program:
+      config: nameOrPkg:
       let
-        packagesLists = if config ? home then config.home.packages else config.environment.systemPackages;
+        name = if builtins.isString nameOrPkg then nameOrPkg else lib.getName nameOrPkg;
+        pkgsLists = if config ? home then config.home.packages else config.environment.systemPackages;
       in
-      config.programs.${program}.enable or false
-      || lib.any (p: (lib.getName p) == program) (lib.lists.flatten packagesLists);
+      config.programs.${name}.enable or false
+      || lib.any (p: (lib.getName p) == name) (lib.lists.flatten pkgsLists);
 
     listGroup = pkgsGroup: builtins.filter (pkg: lib.isDerivation pkg) (builtins.attrValues pkgsGroup);
   };

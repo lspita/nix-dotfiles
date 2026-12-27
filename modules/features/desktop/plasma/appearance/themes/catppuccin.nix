@@ -1,11 +1,11 @@
 { lib, lib2, ... }: {
   den.aspects.desktop.plasma.appearance.themes.catppuccin =
-    { host, ... }:
+    { host, pkgs, ... }:
     let
       inherit (lib) unique toCamelCase;
       inherit (lib2.strings) toPascalCase;
       cfg = lib2.themes.configurations host "catppuccin";
-      setColors = config: !(lib2.pkgs.isInstalled config "koi");
+      setColors = config: !(lib2.pkgs.isInstalled config pkgs.kdePackages.koi);
     in
     rec {
       includes = [ cursors ];

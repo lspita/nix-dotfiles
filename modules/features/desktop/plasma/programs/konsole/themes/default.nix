@@ -118,9 +118,9 @@ in
           {
             includes = [ (themeAspects.${host.theme} or { }) ];
 
-            homeManager = { config, ... }: {
+            homeManager = { config, pkgs, ... }: {
               programs.konsole.defaultProfile =
-                if (!lib2.pkgs.isInstalled config "koi") && (builtins.hasAttr host.theme themeAspects) then
+                if (!lib2.pkgs.isInstalled config pkgs.kdePackages.koi) && (builtins.hasAttr host.theme themeAspects) then
                   host.theme
                 else
                   null;

@@ -15,7 +15,7 @@
 
           # https://github.com/akinomyoga/ble.sh/blob/master/blerc.template
           ''
-            ${lib.strings.optionalString (lib2.pkgs.isInstalled config "fzf")
+            ${lib.strings.optionalString (lib2.pkgs.isInstalled config pkgs.fzf)
               # https://github.com/akinomyoga/ble.sh#fzf-integration
               ''
                 # Note: If you want to combine fzf-completion with bash_completion, you need to

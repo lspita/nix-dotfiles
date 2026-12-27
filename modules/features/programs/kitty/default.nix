@@ -20,10 +20,10 @@
         theme
       ];
 
-      homeManager = { config, host, ... }: {
+      homeManager = { config, host, pkgs, ... }: {
         programs.kitty = {
           enable = true;
-          enableGitIntegration = lib2.pkgs.isInstalled config "git";
+          enableGitIntegration = lib2.pkgs.isInstalled config pkgs.git;
           font =
             let
               fontZoom = 1.2;
