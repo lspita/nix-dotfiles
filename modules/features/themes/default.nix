@@ -45,6 +45,12 @@ in
     selected = host: lib2.optionals.fmapNull (t: host.themes.${t}) host.theme;
 
     mkThemeAspect =
-      host: aspects: lib.optionalAttrs (!isNull host.theme) (aspects.${host.theme} or { });
+      host: aspects: lib.optionalAttrs (!isNull host.theme && lib.hasAttr host.theme aspects) aspects.${host.theme};
+
+    configurations = host: theme: {
+      default = host.themes.${theme};
+      light = host.themes.overrides.light.${theme};
+      dark = host.themes.overrides.dark.${theme};
+    };
   };
 }

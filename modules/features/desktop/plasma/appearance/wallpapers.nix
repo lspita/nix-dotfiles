@@ -11,8 +11,6 @@
       wallpaperPath = config: w: "${config.xdg.dataHome}/${wallpapersDataDir}/${w}";
     in
     rec {
-      includes = [ wallpaper ] ++ (builtins.attrValues wallpapers);
-
       wallpaper =
         { host, ... }:
         let
@@ -34,7 +32,10 @@
             };
         };
 
-      wallpapers =
+      wallpapers = {
+        includes = meta.assets.wallpapers |> builtins.attrValues |> map (w: wallpapers.${w.id});
+      }
+      // (
         meta.assets.wallpapers
         |> lib.mapAttrs (
           _: w:
@@ -75,6 +76,7 @@
               };
             });
           }
-        );
+        )
+      );
     };
 }

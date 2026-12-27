@@ -1,6 +1,7 @@
 {
   den,
   lib,
+  lib2,
   meta,
   ...
 }:
@@ -20,11 +21,7 @@ in
   den.aspects.desktop.plasma.programs.konsole.themes.catppuccin =
     { host, ... }:
     let
-      cfg = {
-        default = host.themes.catppuccin;
-        light = host.themes.overrides.light.catppuccin;
-        dark = host.themes.overrides.dark.catppuccin;
-      };
+      cfg = lib2.themes.configurations host "catppuccin";
     in
     rec {
       includes = [
