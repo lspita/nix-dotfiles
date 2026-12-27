@@ -24,6 +24,7 @@
           fileWidget.command = fdFile;
         };
       };
+
     bat-integration.homeManager =
       { config, pkgs, ... }:
       let
