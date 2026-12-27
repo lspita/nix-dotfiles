@@ -38,14 +38,14 @@
           monospace = jetbrains-mono-nf;
         }
         |> lib.mapAttrs (_: lib2.fonts.withSize 11);
-      programs = rec {
-        terminal = meta.programs.kitty;
+      programs = with meta.programs; rec {
+        terminal = kitty;
         browser.exec = "firefox";
         editor = {
           desktop = "dev.zed.Zed.desktop";
           exec = "zeditor";
         };
-        terminalEditor.exec = "nano";
+        terminalEditor = nano;
         music.exec = "spotify";
         mail = browser;
       };

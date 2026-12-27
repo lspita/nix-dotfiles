@@ -1,3 +1,3 @@
 {
-  den.aspects.programs.cloc.homeManager.programs.delta.enable = true;
+  den.aspects.programs.delta.homeManager.programs.delta.enable = true;
 }
