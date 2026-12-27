@@ -100,6 +100,7 @@
       programs.bat
       programs.cloc
       programs.delta
+      programs.curl
     ];
   };
 }
