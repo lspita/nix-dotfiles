@@ -1,5 +1,7 @@
 { lib, lib2, ... }:
 {
+  meta.programs.fzf.desktop = null;
+
   den.aspects.programs.fzf = rec {
     includes = [
       fd-integration

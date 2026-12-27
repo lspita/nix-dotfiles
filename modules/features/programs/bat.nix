@@ -1,4 +1,6 @@
 {
+  meta.programs.bat.desktop = null;
+
   den.aspects.programs.bat.homeManager = { pkgs, ... }: {
     programs.bat = {
       enable = true;
