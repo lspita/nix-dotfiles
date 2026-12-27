@@ -1,6 +1,5 @@
 { den, ... }: {
   meta.programs.dolphin = {
-    exec = "dolphin";
     desktop = "org.kde.dolphin.desktop";
     aspect = den.aspects.desktop.plasma.programs.dolphin;
   };

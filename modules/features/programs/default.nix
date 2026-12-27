@@ -1,10 +1,16 @@
-{ lib, lib2, ... }:
+{
+  den,
+  lib,
+  lib2,
+  ...
+}:
 let
   programType = lib.types.submodule (
-    { config, ... }: {
+    { config, name, ... }: {
       options = {
         exec = lib.mkOption {
           type = lib.types.str;
+          default = name;
           description = "Executable name";
         };
         desktop = lib.mkOption {
@@ -14,7 +20,7 @@ let
         };
         aspect = lib.mkOption {
           type = lib2.den.aspects.type;
-          default = { };
+          default = den.aspects.programs.${name} or { };
           description = "Program aspect";
         };
       };

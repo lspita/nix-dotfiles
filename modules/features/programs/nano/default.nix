@@ -1,9 +1,5 @@
-{ den, ... }: {
-  meta.programs.nano = {
-    exec = "nano";
-    desktop = null;
-    aspect = den.aspects.programs.nano;
-  };
+{
+  meta.programs.nano = { };
 
   den.aspects.programs.nano.homeManager = { pkgs, ... }: {
     home.packages = with pkgs; [ nano ];

@@ -5,10 +5,7 @@
   ...
 }:
 {
-  meta.programs.kitty = {
-    exec = "kitty";
-    aspect = den.aspects.programs.kitty;
-  };
+  meta.programs.kitty = { };
 
   den.aspects.programs.kitty =
     let
@@ -20,29 +17,36 @@
         theme
       ];
 
-      homeManager = { config, host, pkgs, ... }: {
-        programs.kitty = {
-          enable = true;
-          enableGitIntegration = lib2.pkgs.isInstalled config pkgs.git;
-          font =
-            let
-              fontZoom = 1.2;
-              monospace = host.fonts.monospace;
-            in
-            lib2.optionals.fmapNull (f: {
-              inherit (f) name;
-              size = f.size * fontZoom;
-            }) monospace;
-          shellIntegration.mode = "no-cursor";
-          settings = {
-            touch_scroll_multiplier = 2.0;
-            open_url_with = "default";
-            cursor_shape = "block";
-            cursor_shape_unfocused = "hollow";
-            cursor_trail = 0; # ms
+      homeManager =
+        {
+          config,
+          host,
+          pkgs,
+          ...
+        }:
+        {
+          programs.kitty = {
+            enable = true;
+            enableGitIntegration = lib2.pkgs.isInstalled config pkgs.git;
+            font =
+              let
+                fontZoom = 1.2;
+                monospace = host.fonts.monospace;
+              in
+              lib2.optionals.fmapNull (f: {
+                inherit (f) name;
+                size = f.size * fontZoom;
+              }) monospace;
+            shellIntegration.mode = "no-cursor";
+            settings = {
+              touch_scroll_multiplier = 2.0;
+              open_url_with = "default";
+              cursor_shape = "block";
+              cursor_shape_unfocused = "hollow";
+              cursor_trail = 0; # ms
+            };
           };
         };
-      };
 
       xterm.homeManager.programs.kitty.settings = {
         term = "xterm-256color";
