@@ -8,10 +8,7 @@
     };
     shell.enableDefaults = true;
     tools.enableDefaults = true;
-    apps = {
-      enableDefaults = true;
-      chrome.enable = true;
-    };
+    apps.enableDefaults = true;
     terminal.kitty.enable = true;
   };
 }
