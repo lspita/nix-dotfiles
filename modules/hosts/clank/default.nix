@@ -94,6 +94,8 @@
       programs.util-linux
       programs.wl-clipboard
       programs.kitty
+      programs.fzf
+      programs.fd
     ];
   };
 }
