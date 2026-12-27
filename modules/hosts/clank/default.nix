@@ -98,6 +98,7 @@
       programs.fd
       programs.nano
       programs.bat
+      programs.cloc
     ];
   };
 }
