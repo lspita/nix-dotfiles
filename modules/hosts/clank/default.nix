@@ -97,6 +97,7 @@
       programs.fzf
       programs.fd
       programs.nano
+      programs.bat
     ];
   };
 }
