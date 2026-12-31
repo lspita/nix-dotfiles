@@ -3,5 +3,5 @@
     aspects.type = with lib.types; either attrs (functionTo attrs);
   };
 
-  imports = with inputs.den.flakeModules; [ default ];
+  imports = [ inputs.den.flakeModules.default ];
 }

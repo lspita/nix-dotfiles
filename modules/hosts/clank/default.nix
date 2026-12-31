@@ -102,6 +102,7 @@
       programs.cloc
       programs.delta
       programs.curl
+      programs.git
     ];
   };
 }
