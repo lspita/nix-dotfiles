@@ -103,6 +103,7 @@
       programs.delta
       programs.curl
       programs.git
+      programs.gpg
     ];
   };
 }
