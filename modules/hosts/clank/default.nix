@@ -107,6 +107,7 @@
       programs.wget
       programs.direnv
       programs.fastfetch
+      programs.ffmpeg
     ];
   };
 }
