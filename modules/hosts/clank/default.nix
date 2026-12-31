@@ -104,6 +104,7 @@
       programs.curl
       programs.git
       programs.gpg
+      programs.wget
     ];
   };
 }
