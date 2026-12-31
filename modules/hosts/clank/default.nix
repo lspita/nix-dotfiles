@@ -106,6 +106,7 @@
       programs.gpg
       programs.wget
       programs.direnv
+      programs.fastfetch
     ];
   };
 }
